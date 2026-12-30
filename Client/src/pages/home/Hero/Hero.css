@@ -1,0 +1,331 @@
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100vh;   
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+  overflow: visible;
+}
+
+/* ── Background ──────────────────────────────────────────── */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden; 
+}
+
+.hero__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero__gradient {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 70% 55% at 65% 35%, rgba(0,45,91,0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 45% at 15% 75%, rgba(197,160,89,0.06) 0%, transparent 55%),
+    linear-gradient(150deg, #040608 0%, #00122a 45%, #060809 100%);
+  isolation: isolate;
+}
+
+/* ✨ Directional darkening overlay — set per-theme via --hero-overlay in globals.css */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+}
+
+/* ✨ Bottom feather so next section blends in */
+.hero__fade-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: clamp(100px, 15vw, 220px); /* Responsive fading height */
+  background: linear-gradient(to bottom, transparent 0%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+/* ── Content wrapper ─────────────────────────────────────── */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3vw, 2.5rem); /* Dynamic gap sizing */
+  padding-top: clamp(2rem, 6vw, 4rem);
+  padding-bottom: clamp(4rem, 12vw, 8rem);
+  width: 100%;  /* fills full container width */
+}
+
+/* ✨ Inner text block — caps readable line length without boxing the whole section */
+.hero__content > * {
+  max-width: 780px;
+}
+
+/* Stats span the full width */
+.hero-stats {
+  max-width: 100% !important;
+}
+
+/* ── Badge ───────────────────────────────────────────────── */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.75rem, 1.5vw, 0.9rem); /* Fluid badge text */
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(197,160,89,0.35);
+  padding: 0.6rem 1.2rem; /* Adjusted paddings for better horizontal balance */
+  border-radius: 999px;
+  box-shadow: 0 0 20px rgba(197,160,89,0.08);
+}
+
+.hero-badge__dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity:1; transform:scale(1); }
+  50%       { opacity:0.4; transform:scale(0.8); }
+}
+
+/* ── Title ───────────────────────────────────────────────── */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 7.5rem); /* Scaled down base slightly for tiny mobiles */
+  font-weight: 300;
+  line-height: 0.95; /* Marginally looser for multi-wrapped lines on mobile */
+  letter-spacing: -0.015em;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.06em;
+  margin: 0;
+}
+
+/* ✨ Each line hidden initially, slides up when class added by JS */
+.hero-title__line {
+  display: block;
+  transform: translateY(32px);
+  transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+}
+
+.hero-title__line--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ✨ Last line: gold + italic accent */
+/* ⚠️ Targets last line only. If you change title array length, verify this still looks right. */
+.hero-title__line--accent {
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* ── Subtitle ────────────────────────────────────────────── */
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.68);
+  max-width: 930px;
+}
+
+/* Forces line 3 to keep its children side-by-side horizontally */
+.hero-title__line.meets-inline-line {
+  display: inline-flex !important;
+  align-items: baseline;
+  flex-direction: row !important;
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap; /* Prevents the word from dropping below "meets" */
+}
+
+.static-meets {
+  display: inline-block;
+  margin-right: 0.22em;
+}
+
+/* Reserves space based on your longest word ("GOVERNANCE.") */
+.dynamic-container {
+  display: inline-grid !important;
+  grid-template-areas: "stack";
+  vertical-align: top;
+  text-align: left;
+}
+
+/* Stacks absolute words cleanly in the reserved inline grid cell */
+.dynamic-word-inline {
+  grid-area: stack;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s;
+  color: var(--gold);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* Triggered by React state loop */
+.dynamic-word-inline.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ── CTA buttons ─────────────────────────────────────────── */
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.hero-btn {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+
+  padding: 0.85rem 2.2rem;
+  border-radius: 2px;
+  padding: 0.85rem 2.2rem;
+  min-height: 52px;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  transition: all var(--t-med);
+  white-space: nowrap;
+}
+
+/* ✨ Primary: gold fill, navy text */
+.hero-btn--primary {
+  background: var(--gold);
+  color: var(--navy);
+  border: 1px solid var(--gold);
+}
+
+.hero-btn--primary:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(197,160,89,0.3);
+}
+
+/* ✨ Ghost: transparent, white border */
+.hero-btn--ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+.hero-btn--ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive Media Queries ────────────────────────────── */
+
+/* Tablet & Mid-size Displays */
+@media (max-width: 900px) {
+  .hero__content {
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .hero-subtitle { 
+    max-width: 100%; 
+  }
+
+  .hero-ctas { 
+    justify-content: center; 
+  }
+
+  .hero-stats {
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  /* Responsive layout adjustment for the line 3 inline ticker */
+  .hero-title__line.meets-inline-line {
+    justify-content: center;
+    white-space: normal; 
+    flex-wrap: wrap;
+    gap: 0 0.4rem;
+  }
+}
+
+/* Small Mobile Viewports */
+@media (max-width: 480px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 1rem); 
+  }
+
+  .hero-title {
+    line-height: 1.1; 
+  }
+
+  .hero-ctas { 
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  
+  .hero-btn { 
+    display: flex;
+    width: 100%;
+    min-height: 56px;
+    box-sizing: border-box;
+    padding: 1rem;
+    white-space: normal;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .hero-stats { 
+    gap: 1.5rem; 
+  }
+  
+  .hero-stat__value { 
+    font-size: 1.6rem; 
+  }
+}
+
+@media (max-width: 340px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .hero-badge {
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0.8rem;
+  }
+}

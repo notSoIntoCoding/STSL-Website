@@ -1,0 +1,523 @@
+/*  */
+
+/* ── Widget sizing — change here, not in component CSS ─────── */
+:root {
+  --cw-panel-w:  380px;    /* ⚙️ panel width                     */
+  --cw-panel-h:  540px;    /* ⚙️ panel height                    */
+  --cw-bottom:   2rem;     /* ⚙️ distance from bottom of screen  */
+  --cw-right:    2rem;     /* ⚙️ distance from right of screen   */
+  --cw-trigger-size: 56px; /* ⚙️ floating button diameter        */
+  --cw-radius:   14px;     /* ⚙️ panel border radius             */
+  --cw-z:        9000;     /* ⚠️ z-index — above all page content */
+}
+
+/* ── Trigger button ──────────────────────────────────────── */
+.cw-trigger {
+  position: fixed;
+  bottom: var(--cw-bottom);
+  right: var(--cw-right);
+  z-index: var(--cw-z);
+  width:  var(--cw-trigger-size);
+  height: var(--cw-trigger-size);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* ✨ Gold fill — matches brand */
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 4px 20px rgba(197,160,89,0.35), 0 2px 8px rgba(0,0,0,0.2);
+  transition: transform var(--t-med), box-shadow var(--t-med),
+              background var(--t-fast);
+}
+
+.cw-trigger:hover {
+  transform: scale(1.07);
+  box-shadow: 0 8px 28px rgba(197,160,89,0.45), 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.cw-trigger:active { transform: scale(0.96); }
+
+/* ✨ Pulse ring — slow expand + fade, stops when panel is open */
+.cw-trigger__pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(197,160,89,0.4);
+  animation: cw-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.cw-trigger--open .cw-trigger__pulse {
+  display: none;
+}
+ 
+@keyframes cw-pulse {
+  0%   { transform: scale(1);    opacity: 0.6; }
+  70%  { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+} 
+
+/* ✨ Icon morph — chat → X on open */
+.cw-trigger__icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.25s var(--ease-out);
+}
+
+.cw-trigger__icon--chat  { opacity: 1; transform: scale(1) rotate(0deg); }
+.cw-trigger__icon--close { opacity: 0; transform: scale(0.6) rotate(-90deg); }
+
+.cw-trigger--open .cw-trigger__icon--chat  { opacity: 0; transform: scale(0.6) rotate(90deg); }
+.cw-trigger--open .cw-trigger__icon--close { opacity: 1; transform: scale(1) rotate(0deg); }
+
+/* ✨ Unread badge */
+.cw-badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 20px; height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg);
+  animation: cw-badge-in 0.3s var(--ease-out);
+  z-index: 1;
+}
+
+@keyframes cw-badge-in {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+/* ── Panel ───────────────────────────────────────────────── */
+.cw-panel {
+  position: fixed;
+  bottom: calc(var(--cw-bottom) + var(--cw-trigger-size) + 0.75rem);
+  right: var(--cw-right);
+  z-index: var(--cw-z);
+  width: var(--cw-panel-w);
+  height: var(--cw-panel-h);
+  border-radius: var(--cw-radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* ✨ Closed: scaled down + invisible + shifted down */
+  opacity: 0;
+  transform: scale(0.92) translateY(12px);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-out),
+              transform 0.3s var(--ease-out);
+  box-shadow:
+    0 24px 64px rgba(0,0,0,0.3),
+    0 4px 16px rgba(0,0,0,0.2),
+    0 0 0 1px var(--border);
+}
+
+/* ✨ Open state */
+.cw-panel--open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: all;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.cw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  /* ✨ Gold top edge */
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-2);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Gold accent line at very top of header */
+.cw-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold), rgba(197,160,89,0.3));
+}
+
+.cw-header__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* ✨ Bot avatar circle */
+.cw-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 1.5px solid var(--border-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ✨ Online dot — green pulsing */
+.cw-avatar__dot {
+  position: absolute;
+  bottom: 1px; right: 1px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 1.5px solid var(--bg-card);
+  animation: cw-pulse-dot 2.5s ease-in-out infinite;
+}
+
+@keyframes cw-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.cw-header__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cw-header__name {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.cw-header__role {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.cw-header__actions {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.cw-header__btn {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.cw-header__btn:hover {
+  background: var(--border);
+  color: var(--text-1);
+}
+
+/* ── Messages ────────────────────────────────────────────── */
+.cw-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  /* ✨ Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hi) transparent;
+}
+
+.cw-messages::-webkit-scrollbar { width: 4px; }
+.cw-messages::-webkit-scrollbar-thumb {
+  background: var(--border-hi);
+  border-radius: 4px;
+}
+
+/* ── Empty state ─────────────────────────────────────────── */
+.cw-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--text-3);
+  font-size: 0.82rem;
+  opacity: 0.7;
+  padding: 2rem;
+}
+
+.cw-empty__icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+}
+
+/* ── Message row ─────────────────────────────────────────── */
+.cw-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  /* ✨ Slide in from bottom */
+  animation: cw-msg-in 0.3s var(--ease-out) both;
+}
+
+@keyframes cw-msg-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* User messages align right */
+.cw-msg--user {
+  flex-direction: row-reverse;
+}
+
+.cw-msg__col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 80%;
+}
+
+/* User col aligns right */
+.cw-msg--user .cw-msg__col { align-items: flex-end; }
+
+/* ── Small avatar in message list ───────────────────────── */
+.cw-msg__avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 1px solid var(--border-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── Bubble ──────────────────────────────────────────────── */
+.cw-msg__bubble {
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.83rem;
+  font-weight: 300;
+  line-height: 1.6;
+  word-break: break-word;
+} 
+
+/* Bot bubble */
+.cw-msg--assistant .cw-msg__bubble {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  border-bottom-left-radius: 3px;
+}
+
+/* User bubble — gold */
+.cw-msg--user .cw-msg__bubble {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 400;
+  border-bottom-right-radius: 3px;
+}
+
+/* Error bubble */
+.cw-msg--error .cw-msg__bubble {
+  background: rgba(220,80,80,0.08);
+  border-color: rgba(220,80,80,0.25);
+  color: rgba(220,80,80,0.9);
+}
+
+/* ── Timestamp ───────────────────────────────────────────── */
+.cw-msg__ts {
+  font-size: 0.6rem;
+  color: var(--text-3);
+  padding: 0 0.2rem;
+}
+
+/* ── Quick reply chips ───────────────────────────────────── */
+.cw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.25rem;
+}
+
+.cw-chip {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid rgba(197,160,89,0.3);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast),
+              transform var(--t-fast);
+  white-space: nowrap;
+}
+
+.cw-chip:hover:not(:disabled) {
+  background: rgba(197,160,89,0.1);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.cw-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Typing indicator ────────────────────────────────────── */
+.cw-typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.7rem 0.9rem;
+}
+
+.cw-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+  animation: cw-bounce 1.2s ease-in-out infinite;
+}
+
+.cw-dot:nth-child(2) { animation-delay: 0.15s; }
+.cw-dot:nth-child(3) { animation-delay: 0.30s; }
+
+@keyframes cw-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30%           { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ── Input area ──────────────────────────────────────────── */
+.cw-input-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-2);
+  flex-shrink: 0;
+}
+
+/* ✨ Auto-grow textarea */
+.cw-input {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--text-1);
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+  max-height: 120px;  /* ⚙️ cap: ~5 lines */
+  overflow-y: auto;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.cw-input::placeholder { color: var(--text-3); }
+
+.cw-input:focus {
+  border-color: var(--border-hi);
+  box-shadow: 0 0 0 3px rgba(197,160,89,0.07);
+}
+
+.cw-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ✨ Send button */
+.cw-send {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--t-fast), transform var(--t-fast),
+              opacity var(--t-fast);
+}
+
+.cw-send:hover:not(:disabled) {
+  background: var(--gold-light);
+  transform: scale(1.06);
+}
+
+.cw-send:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Footer branding ─────────────────────────────────────── */
+.cw-footer {
+  text-align: center;
+  font-size: 0.62rem;
+  color: var(--text-3);
+  padding: 0.4rem;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.cw-footer__brand {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+/* ⚠️ On small screens, panel goes near full-width */
+@media (max-width: 480px) {
+  :root {
+    --cw-panel-w: calc(100vw - 2rem);
+    --cw-panel-h: 480px;
+    --cw-right:   1rem;
+    --cw-bottom:  1rem;
+  }
+
+  .cw-trigger {
+    bottom: 1rem;
+    right: 1rem;
+  }
+}

@@ -1,0 +1,559 @@
+/* ── Page wrapper ────────────────────────────────────────── */
+.cp-page {
+  background: var(--bg);
+  min-height: 100vh;
+  padding-top: var(--nav-h);
+}
+
+/* .cp-hero {
+  position: relative;
+  padding: 5rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.cp-hero__glow {
+  position: absolute;
+  top: -20%; right: -5%;
+  width: 600px; height: 500px;
+  background: radial-gradient(ellipse, rgba(197,160,89,0.06) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cp-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 780px;
+}
+
+.cp-hero__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.cp-hero__heading--accent {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.cp-hero__sub {
+  font-size: clamp(0.9rem, 1.5rem, 1.8rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-2);
+  max-width: 700px;
+}
+
+.cp-hero__rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.cp-hero__rule-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.cp-hero__rule-line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+} */
+
+.cp-body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 4rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  align-items: start;
+} 
+
+/* ── Form column ─────────────────────────────────────────── */
+.cp-form-col {
+  min-width: 0;
+}
+
+/* ✨ Form card — glass-less solid card, distinct from Values glass */
+.cp-form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cp-form-card__header {
+  padding: 2rem 2.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cp-form-card__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text-1);
+
+  /* ✨ Gold underline accent on the form card heading */
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cp-form-card__sub {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--text-3);
+  padding-top: 0.5rem;
+}
+
+/* ── Form layout ─────────────────────────────────────────── */
+.cp-form {
+  padding: 1.75rem 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ✨ Two-field row (name+email, phone+subject) */
+.cp-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* ── Field ───────────────────────────────────────────────── */
+.cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cp-field__label {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.cp-field__req {
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
+.cp-field__opt {
+  color: var(--text-3);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ✨ Input / textarea shared styles */
+.cp-field__input {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-1);
+  width: 100%;
+  outline: none;
+  transition: border-color var(--t-fast), background var(--t-fast),
+              box-shadow var(--t-fast);
+  /* ⚠️ appearance:none removes default browser styling on mobile */
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.cp-field__input::placeholder {
+  color: var(--text-3);
+}
+
+/* ✨ Focus: gold ring */
+.cp-field__input:focus {
+  border-color: var(--border-hi);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(197,160,89,0.08);
+}
+
+/* ✨ Error state: red-tinted border */
+.cp-field--error .cp-field__input {
+  border-color: rgba(220, 80, 80, 0.6);
+  box-shadow: 0 0 0 3px rgba(220,80,80,0.06);
+}
+
+.cp-field__error {
+  font-size: 0.72rem;
+  color: rgba(220, 80, 80, 0.9);
+  font-weight: 400;
+}
+
+/* ✨ Textarea */
+.cp-field__textarea {
+  resize: vertical;
+  /* ⚙️ min-height controls how short the textarea can be resized to */
+  min-height: 120px;
+  line-height: 1.7;
+}
+
+/* ── Submit button ───────────────────────────────────────── */
+.cp-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--gold);
+  color: var(--navy);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  padding: 0.9rem 2rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast),
+              box-shadow var(--t-fast), opacity var(--t-fast);
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.cp-submit:hover:not(:disabled) {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(197,160,89,0.3);
+}
+
+.cp-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ✨ Loading spinner — pure CSS */
+.cp-submit__spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(0,45,91,0.3);
+  border-top-color: var(--navy);
+  border-radius: 50%;
+  animation: cp-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes cp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Disclaimer ──────────────────────────────────────────── */
+.cp-form__disclaimer {
+  font-size: 0.72rem;
+  color: var(--text-3);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.cp-form__link {
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity var(--t-fast);
+}
+.cp-form__link:hover { opacity: 0.75; }
+
+/* ── Error banner ── */
+.cp-error-banner {
+  background: rgba(220,80,80,0.08);
+  border: 1px solid rgba(220,80,80,0.25);
+  border-radius: 5px;
+  padding: 0.85rem 1rem;
+  font-size: 0.82rem;
+  color: rgba(220,80,80,0.9);
+  line-height: 1.5;
+}
+
+/* ── Success state ───── */
+.cp-success {
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.cp-success__icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(197,160,89,0.1);
+  border: 1px solid rgba(197,160,89,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+}
+
+.cp-success__msg {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-2);
+  max-width: 360px;
+}
+
+.cp-success__reset {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.8;
+  transition: opacity var(--t-fast);
+}
+.cp-success__reset:hover { opacity: 1; }
+
+/* ── Honeypot — visually hidden, not display:none ───────── */
+/* ⚠️ Must be off-screen, not display:none (bots detect that) */
+.cp-honeypot {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  width: 0; height: 0;
+  opacity: 0;
+  pointer-events: none;
+  tab-index: -1;
+}
+
+/* ── Info column (right) ─────────────────────────────────── */
+.cp-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  /* ✨ Sticks near the top of the column as form scrolls */
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+}
+
+.cp-info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ Gold top rule */
+.cp-info-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold), rgba(197,160,89,0.2));
+}
+
+.cp-info-card__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.cp-info-card__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.2;
+}
+
+/* ── Info items (address, phone, email, hours) ───────────── */
+.cp-info-item__stack {
+display: flex;
+  flex-direction: column;
+  gap: 0.35rem; 
+}
+
+.cp-info-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.cp-info-item__icon {
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  background: var(--border);
+  border: 1px solid var(--border-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cp-info-item__content,
+.cp-info-item__text {
+  line-height: 1.65;
+  color: var(--text-2);
+  font-style: normal;
+}
+
+.cp-info-item__link {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+.cp-info-item__link:hover { color: var(--gold); }
+
+.cp-info-card__divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.25rem 0;
+}
+
+/* ── Socials in info card ────────────────────────────────── */
+.cp-info-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cp-info-socials__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.cp-info-socials__row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ✨ Social buttons — wider pill shape (not circle like footer)
+   Each one has its own brand color on hover */
+.cp-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-hi);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--t-fast), color var(--t-fast),
+              border-color var(--t-fast), transform var(--t-fast);
+}
+
+.cp-social:hover {
+  transform: translateY(-2px);
+}
+
+/* ✨ LinkedIn brand colour on hover */
+.cp-social--linkedin:hover {
+  background: rgba(0, 119, 181, 0.12);
+  border-color: rgba(0, 119, 181, 0.4);
+  color: #0077b5;
+}
+
+/* ✨ WhatsApp brand colour on hover */
+.cp-social--whatsapp:hover {
+  background: rgba(37, 211, 102, 0.1);
+  border-color: rgba(37, 211, 102, 0.35);
+  color: #25d366;
+}
+
+/* ── Response time badge ─────────────────────────────────── */
+.cp-response-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--text-3);
+  padding: 0.75rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.cp-response-badge strong {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+/* ✨ Pulsing green dot */
+.cp-response-badge__dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  flex-shrink: 0;
+  animation: cp-badge-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes cp-badge-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .cp-body {
+    /* ⚙️ Stack info BELOW form at 1024px */
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .cp-info-col {
+    /* Undo sticky on mobile — doesn't make sense when stacked */
+    position: static;
+    top: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .cp-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-form-card__header,
+  .cp-form { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+  .cp-hero__heading { font-size: clamp(2.2rem, 9vw, 3.5rem); }
+}

@@ -1,0 +1,319 @@
+.lg-page {
+  background: var(--bg);
+  padding-top: var(--nav-h);
+}
+
+/* HERO */
+.lg-hero {
+  position: relative;
+  padding: 6rem 0 5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 25%, rgba(0, 45, 91, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(197, 160, 89, 0.06) 0%, transparent 60%),
+    var(--bg);
+}
+
+.lg-hero__glow {
+  position: absolute;
+  top: -20%;
+  right: -6%;
+  width: 650px;
+  height: 550px;
+  background: radial-gradient(ellipse, rgba(197, 160, 89, 0.05) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lg-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  text-align: center;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ✨ Tag pill */
+.lg-hero__tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.lg-hero__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.lg-hero__heading--accent {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.lg-hero__sub {
+  font-size: clamp(0.9rem, 1.2rem, 1.8rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-2);
+  max-width: 650px;
+}
+
+/* ✨ Decorative dots + line rule */
+.lg-hero__rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.lg-hero__rule-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.lg-hero__rule-line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+/* ✨ Meta info row */
+.lg-hero__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.lg-hero__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--text-2);
+}
+
+.lg-hero__meta-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.lg-hero__meta-link {
+  font-size: 0.9rem;
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.lg-hero__meta-link:hover {
+  opacity: 0.75;
+}
+
+.lg-hero__meta-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ✨ Bottom fade scrim */
+.lg-hero__scrim {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
+
+/* POLICY SECTIONS */
+.lg-body {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  max-width: 860px;
+}
+
+.lg-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 5rem;
+}
+
+/* Border between sections — not after the last one */
+.lg-section--bordered {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 5rem;
+}
+
+/* ✨ Large section title */
+.lg-section__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-1);
+  line-height: 1.12;
+  margin: 0;
+}
+
+/* ✨ Short gold rule below title */
+.lg-section__rule {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold), rgba(197, 160, 89, 0.2));
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Body text block ─────────────────────────────────────── */
+.lg-section__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ✨ Individual paragraph */
+/* ⚙️ Change font-size here for bigger/smaller body text */
+.lg-para {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--text-2);
+  white-space: pre-line;
+
+  text-align: justify;
+  text-justify: inter-word;
+  /* margin-bottom: 1.5rem; */
+}
+
+/* Optional styling for your new subheadings */
+.lg-subheading {
+  font-display: var(--text-2);
+  font-size: 1.25rem;
+  font-weight: 600;
+  /* margin-top: 1.5rem; */
+  /* margin-bottom: 0.5rem; */
+  color: var(--text-2);
+}
+
+
+
+/* BOTTOM CONTACT STRIP */
+.lg-contact {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 2.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  border-radius: 10px;
+  margin-top: 2rem;
+}
+
+.lg-contact__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lg-contact__heading {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+.lg-contact__sub {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.lg-contact__link {
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.lg-contact__link:hover {
+  opacity: 0.75;
+}
+
+.lg-contact__address {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--text-3);
+  line-height: 1.7;
+  max-width: 320px;
+  text-align: right;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .lg-hero__meta-divider {
+    display: none;
+  }
+
+  .lg-hero__meta {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .lg-contact {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .lg-contact__address {
+    text-align: left;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .lg-body {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .lg-section--bordered {
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+  }
+}

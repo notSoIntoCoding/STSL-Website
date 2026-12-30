@@ -1,0 +1,441 @@
+/* ── Base Variables & Navbar Layout ─────────────────────── */
+:root {
+  --nav-h: 75px;
+  --nav-padding: clamp(1rem, 3vw, 2.5rem);
+  --nav-font-size: clamp(0.5rem, 1.1vw, 1rem); 
+  
+  /* Light Theme */
+  --bg-nav: #ffffff;
+  --text-1: #1a1f26;
+  --text-2: #5a6578;
+  --border-light: rgba(0, 0, 0, 0.08);
+  --dropdown-bg: rgba(255, 255, 255, 0.98);
+  --card-bg: rgba(245, 247, 250, 0.7);
+  --card-hover-bg: rgba(212, 175, 55, 0.08);
+  --gold: #ffc300;
+  --gold-glow: rgba(197, 155, 39, 0.25);
+}
+
+.navbar {
+  position: fixed;
+  top: var(--top-bar-h, 0); 
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  transition: background var(--t-med, 0.3s), border-color var(--t-med, 0.3s), box-shadow var(--t-med, 0.3s);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0 var(--nav-padding);
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+body:has(.top-bar--hidden) .navbar {
+  top: 0;
+}
+
+/* ── Inner Container ─────────────────────────────────────── */  
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 2vw, 2rem);
+  width: 100%;
+  max-width: 1440px; 
+  margin: 0 auto;    
+  height: 100%;
+  position: relative; 
+}
+
+/* ── Logo ────────────────────────────────────────────────── */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0; 
+}
+
+.nav-logo__img {
+  height: clamp(35px, 70px, 70px); 
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── Link List Container (Spans from Home to About Us) ────── */
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+  gap: clamp(0.25rem, 1vw, 1rem);
+  list-style: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  position: relative; /* Anchor frame for dropdown */
+}
+
+.nav-item {
+  position: static; /* Dropdown aligns strictly across .nav-links area */
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Inactive Nav Links ─────────────────────────────────── */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 clamp(0.4rem, 1vw, 1rem);
+  height: 100%;
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--nav-font-size);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+  color: var(--text-2);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--t-fast, 0.2s);
+  white-space: nowrap;
+}
+
+/* ── Underline Base ─────────────────────────────────────── */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--text-1);
+  transition: width var(--t-med, 0.3s), background-color var(--t-fast, 0.2s);
+}
+
+/* ── Hover State ────────────────────────────────────────── */
+.nav-link:hover {
+  color: var(--text-1);
+}
+
+.nav-link:hover::after {
+  width: 85%;
+  background: var(--text-1);
+}
+
+/* ── Active Tab State ONLY (Golden) ─────────────────────── */
+.nav-link.nav-link--active {
+  color: var(--gold) !important;
+}
+
+.nav-link.nav-link--active::after {
+  width: 85%;
+  background: var(--gold) !important;
+}
+
+/* ── Chevron Styling ────────────────────────────────────── */
+.nav-chevron {
+  transition: transform var(--t-fast, 0.2s);
+  opacity: 0.7;
+  flex-shrink: 0;
+  width: clamp(10px, 1.2vw, 12px);
+  color: currentColor;
+}
+
+.nav-link.nav-link--active .nav-chevron,
+.nav-item--active .nav-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+  color: var(--gold);
+}
+
+/* ── Light Dropdown Panel Container ──────────────────────── */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  
+  background: var(--dropdown-bg);
+  border: 1px solid var(--border-light);
+  border-top: 2px solid var(--gold);
+  border-radius: 0 0 12px 12px;               
+  padding: 1.25rem;
+  box-sizing: border-box;
+  
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 1001;
+}
+
+.nav-item--active .nav-dropdown {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0px); 
+}
+
+/* Two-column grid with cards */
+.nav-dropdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 0.8rem;
+  width: 100%;
+}
+
+/* ── Light Card-Style Dropdown Items ─────────────────────── */
+.nav-dd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  background: var(--card-bg);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--t-fast, 0.2s) ease;
+}
+
+/* Ambient gold glow accent on left edge */
+.nav-dd-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity var(--t-fast, 0.2s);
+}
+
+.nav-dd-item:hover {
+  background: var(--card-hover-bg);
+  border-color: rgba(197, 155, 39, 0.3);
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.nav-dd-item:hover::before {
+  opacity: 1;
+}
+
+.nav-dd-item__label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-1);
+  transition: color var(--t-fast, 0.2s);
+  white-space: nowrap;
+}
+
+.nav-dd-item:hover .nav-dd-item__label {
+  color: var(--gold);
+}
+
+/* Arrow Indicator */
+.nav-dd-item::after {
+  content: '→';
+  font-size: 0.85rem;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all var(--t-fast, 0.2s);
+}
+
+.nav-dd-item:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Right Actions ──────────────────────────────────────── */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  flex-shrink: 0;
+}
+
+.nav-cta {
+  font-size: clamp(0.7rem, 0.8vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: clamp(0.4rem, 0.8vw, 0.6rem) clamp(0.8rem, 0.8vw, 1rem);
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: all var(--t-fast, 0.2s);
+}
+
+.nav-cta:hover {
+  background: var(--gold);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--gold-glow);
+}
+
+/* ── Hamburger Icon ─────────────────────────────────────── */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+ 
+.nav-burger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text-1);
+  border-radius: 2px;
+  transition: transform var(--t-med, 0.3s), opacity var(--t-fast, 0.2s);
+}
+ 
+.nav-burger--open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-burger--open span:nth-child(2) { opacity: 0; }
+.nav-burger--open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+ 
+/* ── Mobile Drawer ───────────────────────────────────────── */
+.nav-mobile {
+  position: absolute;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  background: var(--bg-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-light);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--t-slow, 0.4s);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+ 
+.nav-mobile--open {
+  max-height: 100vh;
+  overflow-y: auto;
+}
+ 
+.nav-mobile__group { 
+  display: flex; 
+  flex-direction: column; 
+}
+ 
+.nav-mobile__link {
+  padding: 0.9rem 5%;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-light);
+  transition: color var(--t-fast, 0.2s), background var(--t-fast, 0.2s);
+}
+ 
+.nav-mobile__link:hover { 
+  color: var(--text-1); 
+  background: var(--card-bg); 
+}
+ 
+.nav-mobile__sub { 
+  display: flex; 
+  flex-direction: column; 
+}
+ 
+.nav-mobile__sub-link {
+  padding: 0.65rem 5% 0.65rem 9%;
+  font-size: 1rem;
+  color: var(--text-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-light);
+  transition: color var(--t-fast, 0.2s);
+}
+ 
+.nav-mobile__sub-link:hover { 
+  color: var(--gold); 
+}
+ 
+.nav-mobile__cta {
+  margin: 1rem 5%;
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  transition: background var(--t-fast, 0.2s), color var(--t-fast, 0.2s);
+}
+ 
+.nav-mobile__cta:hover { 
+  background: var(--gold); 
+  color: #ffffff; 
+}
+ 
+/* ── Responsive Breakpoints ──────────────────────────────── */
+@media (max-width: 1300px) {
+  :root {
+    --nav-padding: 1.25rem;
+  }
+  .nav-inner {
+    gap: 0.5rem;
+  }
+  .nav-link {
+    padding: 0 0.5rem;
+  }
+}
+
+@media (max-width: 1140px) {
+  .nav-link {
+    padding: 0 0.35rem; 
+  }
+  .nav-cta {
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .navbar:has(.nav-burger--open) {
+    background: var(--bg-nav) !important;
+  }
+  .nav-links  { display: none !important; } 
+  .nav-burger { display: flex !important; } 
+  .nav-cta    { display: none !important; } 
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    top: 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    position: sticky;
+    --nav-h: 68px;
+  }
+}

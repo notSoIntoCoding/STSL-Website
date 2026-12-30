@@ -1,0 +1,300 @@
+/* ============================================================
+   MARQUEE GALLERY — EXCEL TAB STYLE
+   
+   Layout:
+   ┌─────────────────────────────────────────────────────────┐
+   │  .mq-section (section padding top)                      │
+   │    .container → .mq-header (heading)                    │
+   │  .mq-tabbar-wrap (FULL WIDTH)                           │
+   │    .mq-tabbar   [Tab1][Tab2✦][Tab3]…  (scrollable)     │
+   │    .mq-tabbar__rule ─────────────────────────────────── │
+   │  .mq-gallery (FULL WIDTH — single row, attached to bar) │
+   └─────────────────────────────────────────────────────────┘
+
+   ⚠️ Card sizing → CSS vars --card-h / --card-gap set from
+      CONFIG in JSX. Edit CONFIG, not these rules.
+   ⚠️ All brand colors → globals.css CSS vars.
+   ============================================================ */
+
+.mq-section {
+  background: var(--bg);
+  padding-top: var(--section-py);
+  padding-bottom: 0;           /* gallery reaches bottom edge flush */
+  border-top: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Heading ─────────────────────────────────────────────── */
+.mq-header { margin-bottom: 2.5rem; }
+
+.mq-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-1);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.mq-heading em {
+}
+
+/* ══════════════════════════════════════════════════════════
+   EXCEL-STYLE TAB BAR
+   ✨ KEY VISUAL RULES:
+   1. Tabs are FLAT — no border-radius on most sides.
+   2. Active tab has:
+        border-top: 2px solid --gold        ← gold top edge
+        border-left + border-right: 1px     ← sides
+        border-bottom: none                 ← merges into gallery
+        background: --bg-card               ← same as gallery bg
+   3. Inactive tabs have no top/side borders — just sit on the rule.
+   4. .mq-tabbar__rule is the continuous bottom line.
+   5. Active tab bottom aligns precisely with the rule
+      → creates the "tab lifted above the sheet" illusion.
+══════════════════════════════════════════════════════════ */
+
+/* Wrapper: full viewport width, no side padding */
+.mq-tabbar-wrap {
+  width: 100%;
+  position: relative;
+  /* ⚙️ Top padding pushes tabs away from the section heading */
+  padding-top: 0;
+}
+
+/* ✨ Scrollable tab row — single line, no wrapping */
+.mq-tabbar {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;              /* ← SINGLE ROW always */
+  overflow-x: auto;
+  overflow-y: visible;
+  /* ⚙️ Left padding aligns first tab with .container (95% / 2 = 2.5%) */
+  padding: 0 2.5%;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+  /* Hide scrollbar — bar is navigable but clean */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mq-tabbar::-webkit-scrollbar { display: none; }
+
+/* ✨ The continuous bottom line — the "spreadsheet row border"
+   ⚠️ height is 1px. Active tab overlaps this via margin-bottom: -1px */
+.mq-tabbar__rule {
+  width: 100%;
+  height: 1px;
+  background: var(--border-hi);
+  position: relative;
+  z-index: 0;
+}
+
+/* ── Individual tab button ───────────────────────────────── */
+.mq-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  /* ⚙️ Adjust tab padding here — more px = wider tabs */
+  padding: 0.65rem 1.2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  background: transparent;
+  /* ✨ Inactive: no visible border — sits below the rule */
+  border: 1px solid transparent;
+  border-bottom: none;
+  color: var(--text-3);
+  position: relative;
+  /* ⚠️ margin-bottom -1px makes active tab cover the rule */
+  margin-bottom: -1px;
+  transition:
+    color            var(--t-fast),
+    background       var(--t-fast),
+    border-color     var(--t-fast);
+}
+
+.mq-tab:hover:not(.mq-tab--active) {
+  color: var(--text-1);
+  background: rgba(197,160,89,0.04);
+  border-color: var(--border);
+  border-bottom: none;
+}
+
+/* ✨ ACTIVE TAB — the Excel "open sheet" state */
+.mq-tab--active {
+  color: var(--gold);
+  font-weight: 500;
+  /* Gold top edge — the accent that makes it look "selected" */
+  border-top:   2px solid var(--gold);
+  border-left:  1px solid var(--border-hi);
+  border-right: 1px solid var(--border-hi);
+  border-bottom: none;             /* merges into gallery below */
+  /* Same bg as gallery so they look continuous */
+  background: var(--bg-card);
+  /* Lift above the rule line */
+  margin-bottom: -1px;
+  padding-top: calc(0.65rem - 1px); /* compensate for thicker top border */
+}
+
+/* ✨ Symbol icon */
+.mq-tab__sym {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--gold);
+  opacity: 0.45;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: opacity var(--t-fast);
+}
+
+.mq-tab--active .mq-tab__sym,
+.mq-tab:hover   .mq-tab__sym { opacity: 1; }
+
+.mq-tab__lbl { line-height: 1; }
+
+/* ══════════════════════════════════════════════════════════
+   GALLERY PANEL — single row, full bleed, attached to tab bar
+   ✨ border-top: none on the gallery sides that touch the rule
+      gives the "content of the open tab" illusion.
+══════════════════════════════════════════════════════════ */
+.mq-gallery {
+  width: 100%;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-hi);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  /* ✨ Fade in when key changes (tab switch) */
+  animation: mq-fadein 0.3s var(--ease-out) both;
+}
+
+@keyframes mq-fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Single row ──────────────────────────────────────────── */
+.mq-row {
+  width: 100%;
+  overflow: hidden;
+  height: var(--card-h);
+  /* ⚙️ Vertical padding inside gallery so cards have breathing room */
+  padding: 1.25rem 0;
+  box-sizing: content-box; /* height = card only, padding is extra */
+  cursor: pointer;
+}
+
+.mq-track {
+  display: flex;
+  gap: var(--card-gap);
+  height: 100%;
+  will-change: transform;
+  /* ⚠️ No CSS transition — rAF drives movement */
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.mq-card {
+  position: relative;
+  height: 100%;
+  /* ⚙️ Change aspect ratio here for wider/narrower cards */
+  aspect-ratio: 3 / 2;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-med);
+}
+
+.mq-card:hover {
+  transform: scale(1.04);
+  border-color: var(--border-hi);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+/* Real logo — contain so logos aren't cropped */
+.mq-card__img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  padding: 0.75rem;
+  background: var(--bg-card);
+}
+
+/* ✨ Placeholder gradient — removed once real logos added */
+.mq-card__placeholder {
+  width: 100%; height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(197,160,89,0.09) 0%,
+    var(--bg-2) 100%
+  );
+}
+
+/* ✨ Hover label overlay */
+.mq-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 55%);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.6rem 0.75rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--t-med), transform var(--t-med);
+}
+
+.mq-card:hover .mq-card__overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mq-card__label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.2;
+}
+
+/* ── Edge fades ──────────────────────────────────────────── */
+.mq-fade {
+  position: absolute;
+  /* cover both tabbar + gallery vertically */
+  top: 0; bottom: 0;
+  width: 80px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mq-fade--left {
+  left: 0;
+  background: linear-gradient(to right, var(--bg), transparent);
+}
+
+.mq-fade--right {
+  right: 0;
+  background: linear-gradient(to left, var(--bg), transparent);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+/* ⚠️ Tabs are always single-row via overflow-x:auto — no wrapping.
+   On mobile card height reduces proportionally.               */
+@media (max-width: 768px) {
+  .mq-row  { height: calc(var(--card-h) * 0.75); }
+  .mq-tab  { font-size: 0.72rem; padding: 0.55rem 0.9rem; }
+  .mq-fade { width: 40px; }
+}
+
+@media (max-width: 480px) {
+  .mq-row { height: calc(var(--card-h) * 0.6); }
+}

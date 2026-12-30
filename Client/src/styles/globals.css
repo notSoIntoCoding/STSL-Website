@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+/* ⚠️ Change colors ONLY here — components reference these vars everywhere.
+      Editing hex values inside component CSS will cause inconsistency.    */
+:root {
+  /* --gold:        #c5a059; */  
+  --gold:        #B45309;
+  /* --gold:        #ffc300; */
+  --gold-light:  #d4b578;   
+  --gold-dim:    #a0803f;   
+  --gold-glow:   rgba(197,160,89,0.18);
+  --navy:        #002d5b;
+  --navy-light:  #003d7a;
+  --white:       #ffffff;
+  --black:       #000000;
+  --off-white:   #f5f3ef;
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Outfit', sans-serif;
+
+  /* ── Layout — 95 % width, matches reference site density ── */
+  /* ⚠️ SITE WIDTH: This controls ALL section containers.
+        Change only here; every container uses --site-width.   */
+  --site-width:   95%;          /* ✨ Changed from 1280px fixed to 95% fluid */
+  --site-max:     1600px;       /*✨ hard cap so it doesn't stretch on 4K   */
+  --site-pad:     0 2.5%;      /*✨ inner breathing room on both sides      */
+
+  /* ── Spacing scale ──────────────────────────────────────── */
+  --section-py:   clamp(5rem, 8vw, 9rem);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast:       0.22s var(--ease-in-out);
+  --t-med:        0.4s  var(--ease-out);
+  --t-slow:       0.7s  var(--ease-out);
+
+  /* ── Navbar ─────────────────────────────────────────────── */
+  /* ⚠️ If you change --nav-h, update .hero padding-top to match */
+  /* --nav-h:        72px; */
+}
+
+/* ============================================================
+   DARK THEME  (default)
+   ============================================================ */
+[data-theme="light"] {
+  --bg:           #07090d;
+  --bg-2:         #0c1220;
+  --bg-card:      #101828;
+  --bg-nav:       rgba(7,9,13,0.88);
+  --text-1:       #f0ede8;
+  --text-2:       #9a9080;
+  --text-3:       #555048;
+  --border:       rgba(197,160,89,0.12);
+  --border-hi:    rgba(197,160,89,0.32);
+  --hero-overlay: linear-gradient(to bottom, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.72) 100%);
+  --dropdown-bg:  #0c1220;
+  --dropdown-border: rgba(197,160,89,0.2);
+}
+
+/* ============================================================
+   LIGHT THEME
+   ============================================================ */
+[data-theme="dark"] {
+  --bg:           #f4f2ee;
+  --bg-2:         #eceae4;
+  --bg-card:      #ffffff;
+  --bg-nav:       rgba(244,242,238,0.92);
+  --text-1:       #0d0b09;
+  --text-2:       #5a5248;
+  --text-3:       #9a9080;
+  --border:       rgba(0,45,91,0.10);
+  --border-hi:    rgba(0,45,91,0.22);
+  --hero-overlay: linear-gradient(to bottom, rgba(0,0,0,0.44) 0%, rgba(0,0,0,0.65) 100%);
+  --dropdown-bg:  #f4f2ee;  
+  --dropdown-border: rgba(0,45,91,0.14);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px;  }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-1);
+  transition: background var(--t-med), color var(--t-med);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ✨ Block any inherited SVG patterns or pseudo-element decorations.
+   ⚠️ If you embed a Framer iframe or copy Framer CSS, those templates
+      inject SVG <line> decorations via their own class names.
+      This ruleset ensures they don't show inside your React app.    */
+body > svg,
+body > canvas,
+#root > svg {
+  display: none !important;
+}
+
+/* ── Shared container ────────────────────────────────────── */
+/* ⚠️ Every section uses .container — do NOT add fixed px widths
+      to individual sections. Change --site-width above instead. */
+.container {
+  width: var(--site-width);
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: var(--site-pad);
+}
+
+/* ── Scroll-reveal utility ───────────────────────────────── */
+/* ✨ Added: attach .reveal to any element. JS IntersectionObserver
+      in each component adds .visible to trigger the animation.   */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity var(--t-slow), transform var(--t-slow);
+}
+
+/* lowering the gap between the sections */
+.custom_padding__sections {
+  padding-bottom: 2rem !important; 
+  padding-top: 2rem !important;  
+  background-color: var(--bg);
+}
+
+.reveal.visible               { opacity:1; transform:translateY(0); }
+.reveal.delay-1               { transition-delay: 0.10s; }
+.reveal.delay-2               { transition-delay: 0.20s; }
+.reveal.delay-3               { transition-delay: 0.30s; }
+.reveal.delay-4               { transition-delay: 0.40s; }
+.reveal.delay-5               { transition-delay: 0.50s; }

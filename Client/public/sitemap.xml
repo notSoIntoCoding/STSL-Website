@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://securwires.com/sitemap.xml">
+
+<!-- Home page -->
+  <url>
+    <loc>https://securwires.com/</loc>
+  </url>
+
+<!-- Why SecurWires pages-->
+  <url>
+    <loc>https://securwires.com/whySecurWires/valueProposition</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/whySecurWires/ourApproach</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/whySecurWires/focusAndImpact</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/whySecurWires/emergingTech</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/whySecurWires/keyEndorsements</loc>
+  </url>
+
+<!-- Industries pages -->
+  <url>
+    <loc>https://securwires.com/industries/BFSI</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/industries/tech</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/industries/aviation</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/industries/telecom</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/industries/eCommRetail</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/industries/industries/HealthPharama</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/industries/manufracturing</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/industries/oilGas</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/industries/edu</loc>
+  </url>
+
+<!-- Services page -->
+  <url>
+    <loc>https://securwires.com/services/Cybersecurity-strategy-architecture</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/Enterprise-risk-regulatory-advisory-services</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/Security-testing-services</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/security-risk-auditing-services</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/DPP</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/GRC-engineering-governance</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/DFIP</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/Managed-security-aug</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/CyberInsurance-ESG-riskmanagement</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/Security-posture-maturity-benchmarking</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/GenAi-AgenticAi-security</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/CyberInsurance-ESG-riskmanagement</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/Quantum-safe-eng</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/Blockchain-security-engineering-ad</loc>
+  </url>
+
+<!-- Solutions pages-->
+  <url>
+    <loc>https://securwires.com/services/Blockchain-security-engineering-ad</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/infra-cloudSec</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/api-Security</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/IAMs</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/data-security</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/fraud-risk</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/AIML_Quantum</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/services/data-Privacy</loc>
+  </url>
+
+<!-- Insights pages -->
+  <url>
+    <loc>https://securwires.com/insights/threatIntelligence</loc>
+  </url>
+  
+  <url>
+    <loc>https://securwires.com/insights/caseStudies</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/insights/researchWhitepapers</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/insights/compliance</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/insights/Benchmarks</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/insights/MediaPress</loc>
+  </url>
+
+  <!-- LEgal -->
+  <url>
+    <loc>https://securwires.com/legal/privacypolicy</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/legal/disclaimer</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/legal/termsOfUse</loc>
+  </url>
+
+  <url>
+    <loc>https://securwires.com/legal/cookies</loc>
+  </url>
+
+<!-- Cybersecurity Services -->
+//Cybersecurity Consulting
+  <url>
+    <loc>https://securwires.com/services/security-risk-auditing-services</loc>
+  </url>
+
+//VAPT Services
+  <url>
+    <loc>https://securwires.com/services/Cybersecurity-strategy-architecture</loc>
+  </url>
+
+//Managed SOC Services
+  <url>
+    <loc>https://securwires.com/services/Cybersecurity-strategy-architecture</loc>
+  </url>
+
+//Incident Response
+  <url>
+    <loc>https://securwires.com/services/dfip</loc>
+  </url>
+
+//Cloud Security
+  <url>
+    <loc>https://securwires.com/solutions/InfraAndCloudSec</loc>
+  </url>
+
+//Application Security
+  <url>
+    <loc>https://securwires.com/services/api-Security</loc>
+  </url>
+
+//Data Privacy Services
+  <url>
+    <loc>https://securwires.com/services/dpp</loc>
+  </url>
+
+<!-- Risk and Compliance -->
+//PSI DSS Consulting
+  <url>
+    <loc>https://securwires.com/insights/compliance</loc>
+  </url>
+
+//ISO 27001 Consulting
+  <url>
+    <loc>https://securwires.com/insights/compliance</loc>
+  </url>
+  
+//GDPR Advisory
+  <url>
+    <loc>https://securwires.com/insights/compliance</loc>
+  </url>
+
+//DPDPA 2023
+  <url>
+    <loc>https://securwires.com/insights/compliance</loc>
+  </url>
+
+//SOC 2 Implementation
+  <url>
+    <loc>https://securwires.com/insights/compliance</loc>
+  </url>
+
+//NIST Framework
+  <url>
+    <loc>https://securwires.com/insights/compliance</loc>
+  </url>
+
+//GRC Consulting
+  <url>
+    <loc>https://securwires.com/insights/compliance</loc>
+  </url>
+
+<!-- Industries (Footer) -->
+//BFSI Industries
+  <url>
+    <loc>https://securwires.com/industries/BFSI</loc>
+  </url>
+  
+//Health Care
+  <url>
+    <loc>https://securwires.com/industries/HealthPharama</loc>
+  </url>
+
+//FinTech Industries
+  <url>
+    <loc>https://securwires.com/industries/BFSI</loc>
+  </url>
+
+//Retail Industries
+  <url>
+    <loc>https://securwires.com/industries/eCommRetail</loc>
+  </url>
+
+//Manufacturing
+  <url>
+    <loc>https://securwires.com/industries/manufacturing</loc>
+  </url>
+
+//Telecom Industries
+  <url>
+    <loc>https://securwires.com/industries/telecom</loc>
+  </url>
+
+//IT / ITES Industries
+  <url>
+    <loc>https://securwires.com/industries/tech</loc>
+  </url>
+
+<!-- Insights & Resources -->
+
+//Cybersecurity Blog
+  <url>
+    <loc>https://securwires.com/insights/threatIntelligence</loc>
+  </url>
+
+//Threat Intelligence 
+  <url>
+    <loc>https://securwires.com/insights/threatIntelligence</loc>
+  </url>
+
+//Case Studies
+    <loc>https://securwires.com/insights/caseStudies</loc>
+  </url>
+
+//White Papers
+    <loc>https://securwires.com/insights/researchWhitepapers</loc>
+  </url>
+
+//Security Benchmarks
+    <loc>https://securwires.com/insights/Benchmarks</loc>
+  </url>
+
+//Contact Us
+    <loc>https://securwires.com/insights/contactUs</loc>
+  </url>
+
+<!-- Company -->
+//About Us
+    <loc>https://securwires.com/aboutUs</loc>
+  </url>
+
+//Leadership
+    <loc>https://securwires.com/aboutUs/leadership</loc>
+  </url>
+
+//Careers
+    <loc>https://securwires.com/aboutUs/careers</loc>
+  </url>
+
+//CSR & Sustainability
+    <loc>https://securwires.com/aboutUs/CSR</loc>
+  </url>
+
+//Global offices
+    <loc>https://securwires.com/aboutUs/GlobalOffices</loc>
+  </url>
+
+
+
+</urlset>

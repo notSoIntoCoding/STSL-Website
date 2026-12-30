@@ -1,0 +1,236 @@
+.verticals {
+  background: var(--bg);
+  padding: var(--section-py) 0;
+  background-image: radial-gradient(ellipse 60% 30% at 50% 0%, rgba(197,160,89,0.04) 0%, transparent 70%);
+}
+
+/* ── Section label ─────────────────────── */
+.section-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+/* ── Header row ──────────────────────────────────────────── */
+.vert-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.vert-header__left { flex: 1; min-width: 260px; }
+
+.vert-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.2vw, 5rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--text-1);
+  max-width: 950px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.vert-header__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: gap var(--t-fast);
+}
+
+.vert-header__link:hover { gap: 0.75rem; }
+
+/* */
+.vert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(25px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.vert-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--t-slow), border-color var(--t-med), box-shadow var(--t-med);
+}
+
+.vert-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(197, 160, 89, 0.3);
+  box-shadow: 0 20px 40px rgba(197, 160, 89, 0.06), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Card media ──────────────────────────────────────────── */
+.vert-card__media {
+  position: relative;
+  height: 110px; 
+  overflow: hidden;
+  background: #f8fafc; 
+}
+
+.vert-card__placeholder {
+  width: 100%; 
+  height: 100%;
+  background-image: 
+    linear-gradient(var(--card-angle), rgba(197, 160, 89, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 10% 110%, rgba(197, 160, 89, var(--card-opacity)) 0%, transparent 60%),
+    radial-gradient(circle at 10% 110%, rgba(203, 213, 225, 0.4) 0%, transparent 70%);
+
+  background-color: #f8fafc;
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+}
+
+.vert-card:hover .vert-card__placeholder { 
+  transform: scale(1.06);
+  background-position: 100% 100%;
+}
+
+.vert-card__overlay {
+  position: absolute; 
+  inset: 0;
+  background: linear-gradient(
+    to bottom, 
+    rgba(255, 255, 255, 0) 40%, 
+    rgba(255, 255, 255, 0.85) 100%
+  ); 
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vert-card:hover .vert-card__overlay { opacity: 1; }
+
+.vert-card__sym{
+  position: absolute;
+  top: 50%;
+  left: 1.5rem; 
+  transform: translateY(-50%);
+  z-index: 3; 
+
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  opacity: 0.65;
+  line-height: 1;
+  transition: opacity var(--t-fast), transform var(--t-fast);
+}
+
+.vert-card:hover .vert-card__sym {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.vert-card__num {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+
+  bottom: 1.2rem; 
+  right: 0.6rem;
+
+  font-family: var(--font-display);
+  font-size: 6.5rem; 
+  font-weight: 700;
+  line-height: 1;
+  
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.4) 0%, rgba(203, 213, 225, 0.6) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  transition: background var(--t-med), transform var(--t-slow);
+  transform: translateY(5px);
+}
+
+.vert-card:hover .vert-card__num {
+  background: linear-gradient(180deg, rgba(197, 160, 89, 0.03) 0%, rgba(197, 160, 89, 0.12) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateY(0px);
+}
+
+
+/* ── Card body ───────────────────────────────────────────── */
+.vert-card__body {
+  padding: 1.4rem 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+
+  position: relative;
+  z-index: 2;
+}
+
+.vert-card__title {
+  font-family: var(--font-display);
+  font-size: 1.78rem;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.2;
+}
+
+.vert-card__desc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--text-2);
+  flex: 1;
+}
+
+.vert-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  margin-top: 0.3rem;
+  transition: gap var(--t-fast);
+}
+
+.vert-card__link:hover { gap: 0.7rem; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+/* 3-col → 2-col at 900px, 1-col at 540px
+   If you change back to 4-col above, update 900px → 809.98px  */
+@media (max-width: 900px) {
+  .vert-grid {
+    grid-template-columns: repeat(2, minmax(50px, 1fr));
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .vert-grid {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .vert-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .vert-header__link { align-self: flex-start; }
+}

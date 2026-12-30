@@ -1,0 +1,694 @@
+.so-page {
+  background: var(--bg);
+  padding-top: var(--nav-h);
+}
+
+/* ── Shared section header pattern ──────────────────────────  */
+.so-sec-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.so-sec-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-1);
+  line-height: 1.15;
+  margin-top: 0.75rem;
+  max-width: 600px;
+}
+
+.so-sec-sub {
+  font-size: clamp(0.9rem, 1.25rem, 1.8rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-2);
+  max-width: 500px;
+}
+
+/*  1. HERO */
+.so-hero {
+  position: relative;
+  padding: 6rem 0 5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero--solutions {
+  background:
+    radial-gradient(ellipse 65% 60% at 75% 30%, rgba(0,45,91,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 45% at 15% 75%, rgba(197,160,89,0.06) 0%, transparent 55%),
+    var(--bg);
+}
+
+.so-hero__glow {
+  position: absolute;
+  top: -15%; right: -8%;
+  width: 700px; height: 600px;
+  background: radial-gradient(ellipse, rgba(197,160,89,0.05) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+
+.so-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  text-align: center;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.so-hero__tag {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(197,160,89,0.3);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  width: fit-content; 
+}
+
+.so-hero__heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.so-hero__heading--accent { color: var(--gold); font-style: italic; }
+
+.so-hero__sub {
+  font-size: clamp(0.9rem, 1.5rem, 1.8rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-2);
+  max-width: 650px;
+}
+
+.so-hero__rule {
+  display: flex; align-items: center; gap: 0.75rem; padding-top: 2.5rem;
+}
+
+.so-hero__rule-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+}
+
+.so-hero__rule-line {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+.so-hero__scrim {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none;
+}
+
+/*  2. CHALLENGES  */
+.so-challenges {
+  background: var(--bg-2);
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ⚠️ 2×2 grid — designed exactly for 4 cards.
+   To change: repeat(3, 1fr) for 3-col, or add 5th card + adjust. */
+.so-ch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.so-ch-card {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 220px;   /* ⚙️ card height — adjust here */
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity   0.6s var(--ease-out) var(--delay, 0s),
+    transform 0.6s var(--ease-out) var(--delay, 0s),
+    border-color var(--t-med),
+    box-shadow var(--t-med);
+}
+
+.so-ch-card.visible { opacity: 1; transform: translateY(0); }
+
+.so-ch-card:hover {
+  border-color: var(--border-hi);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+}
+
+/* ✨ LEFT dark half — number + symbol */
+/* ⚙️ Left half width: change flex: 0 0 X below (default 35%) */
+.so-ch-card__left {
+  flex: 0 0 35%;
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  /* ✨ Diagonal clip — right edge cuts at angle into right half */
+  clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
+  border-right: 1px solid var(--border);
+  transition: background var(--t-med);
+}
+
+.so-ch-card:hover .so-ch-card__left {
+  background: rgba(0,45,91,0.6);  /* ✨ navy tint on hover */
+}
+
+.so-ch-card__big-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.so-ch-card__sym {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: rgba(197,160,89,0.35);
+  line-height: 1;
+}
+
+.so-ch-card__right {
+  flex: 1;
+  padding: 1.75rem 1.75rem 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--bg-card);
+  transition: background var(--t-med);
+}
+
+.so-ch-card:hover .so-ch-card__right {
+  background: var(--bg-2);
+}
+
+.so-ch-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.8rem);
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.25;
+}
+
+.so-ch-card__body {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-2);
+}
+
+/*  3. OUR SOLUTION — */
+.so-solutions {
+  background: var(--bg);
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.so-solutions__glow {
+  position: absolute;
+  top: 10%; left: -5%;
+  width: 600px; height: 500px;
+  background: radial-gradient(ellipse, rgba(0,45,91,0.08) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+
+.so-solutions .container { position: relative; z-index: 1; }
+
+/* Two-column: tabs left (narrow), panel right (wide) */
+.so-sol-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ── Pill tab column ─────────────────────────────────────── */
+.so-sol-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+}
+
+.so-sol-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.1rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--t-fast), border-color var(--t-fast);
+  overflow: hidden;
+}
+
+.so-sol-tab:hover { background: rgba(197,160,89,0.04); }
+
+.so-sol-tab--active {
+  background: rgba(197,160,89,0.06);
+  border-color: var(--border-hi);
+}
+
+.so-sol-tab__idx {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  transition: color var(--t-fast);
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.so-sol-tab--active .so-sol-tab__idx { color: var(--gold); }
+
+.so-sol-tab__label {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: color var(--t-fast);
+  flex: 1;
+}
+
+.so-sol-tab--active .so-sol-tab__label { color: var(--text-1); }
+
+/* ✨ Gold pip — grows from nothing to a full left-edge bar on active */
+.so-sol-tab__pip {
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 2px;
+  height: 60%;
+  background: var(--gold);
+  border-radius: 0 2px 2px 0;
+  transition: transform var(--t-med);
+}
+
+.so-sol-tab--active .so-sol-tab__pip { transform: translateY(-50%) scaleY(1); }
+
+/* ── Content panel ───────────────────────────────────────── */
+.so-sol-panel {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-height: 420px;
+  /* ✨ Slide in from right on tab change (key reset) */
+  animation: so-panel-in 0.4s var(--ease-out) both;
+  /* ✨ Gold top accent */
+  border-top: 2px solid var(--gold);
+}
+
+@keyframes so-panel-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ✨ Giant unicode symbol watermark — unique to this section.
+   Unlike other watermarks on the site (which use numbers),
+   this one uses the symbol from the active solution tab.    */
+.so-sol-panel__wm {
+  position: absolute;
+  bottom: -0.15em; right: 0.15em;
+  font-size: clamp(8rem, 14vw, 18rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: rgba(197,160,89,0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Inner two-column layout: text left, bullet points right */
+.so-sol-panel__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.so-sol-panel__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.so-sol-panel__tag {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.so-sol-panel__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-1);
+  line-height: 1.15;
+}
+
+.so-sol-panel__body {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--text-2);
+}
+
+/* ✨ Bullet points */
+.so-sol-panel__points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.so-sol-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ✨ Gold circle check icon */
+.so-sol-point__icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(197,160,89,0.1);
+  border: 1px solid rgba(197,160,89,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ✨ CTA at bottom of panel */
+.so-sol-panel__cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  transition: gap var(--t-fast);
+  width: fit-content;
+}
+
+.so-sol-panel__cta:hover { gap: 0.75rem; }
+
+/* 4. PROCESS & METHODOLOGY —*/
+.so-process {
+  background: var(--bg-2);
+  padding: var(--section-py) 0;
+}
+
+/* ── Active phase detail panel ───────────────────────────── */
+.so-phase-detail {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2.25rem 2.5rem;
+  margin-bottom: 2rem;
+  /* ✨ Slide in on phase change (key reset in JSX) */
+  animation: so-detail-in 0.35s var(--ease-out) both;
+  border-left: 3px solid var(--gold);
+}
+
+@keyframes so-detail-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.so-phase-detail__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.so-phase-detail__num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.so-phase-detail__phase {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.so-phase-detail__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-1);
+  line-height: 1.2;
+}
+
+.so-phase-detail__duration {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  background: var(--border);
+  border: 1px solid var(--border-hi);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.so-phase-detail__body {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--text-2);
+  max-width: 680px;
+}
+
+/* ── Phase track ─────────────────────────────────────────── */
+.so-track-wrap {
+  position: relative;
+  height: 200px;
+}
+
+/* ✨ Progress rail — fills as phases advance */
+.so-track__rail {
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.so-track__fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.5s var(--ease-out);
+}
+
+/* ✨ Horizontally scrollable on mobile */
+.so-track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);  /* ⚠️ matches CONFIG.process.phases.length */
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.5rem;
+  scrollbar-width: none;
+  min-height: 150px;
+}
+
+.so-track::-webkit-scrollbar { display: none; }
+
+/* ── Individual phase card on track ──────────────────────── */
+.so-track-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1rem ;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+  min-width: 100px;
+}
+
+.so-track-card:hover {
+  background: rgba(197,160,89,0.05);
+  border-color: var(--border-hi);
+  transform: translateY(-2px);
+}
+
+.so-track-card--active {
+  background: var(--navy);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,45,91,0.3);
+}
+
+/* Done phases */
+.so-track-card--done {
+  background: rgba(197,160,89,0.06);
+  border-color: rgba(197,160,89,0.2);
+}
+
+/* ✨ Node circle on each track card */
+.so-track-card__node {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 1px solid var(--border-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-2);
+  flex-shrink: 0;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.so-track-card--active .so-track-card__node {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.so-track-card--done .so-track-card__node {
+  background: rgba(197,160,89,0.15);
+  border-color: rgba(197,160,89,0.3);
+  color: var(--gold);
+}
+
+.so-track-card__phase {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-2);
+  text-align: center;
+  transition: color var(--t-fast);
+}
+
+.so-track-card--active .so-track-card__phase { color: #fff; font-weight: 600; }
+.so-track-card--done  .so-track-card__phase  { color: var(--gold); }
+
+.so-track-card__dur {
+  font-size: 0.8rem;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: color var(--t-fast);
+}
+
+.so-track-card--active .so-track-card__dur { color: rgba(255,255,255,0.6); }
+
+/*  RESPONSIVE */
+@media (max-width: 1024px) {
+  .so-sol-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .so-sol-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    position: static;
+    gap: 6px;
+  }
+
+  .so-sol-tab {
+    flex: 1;
+    min-width: 100px;
+    justify-content: center;
+  }
+
+  .so-sol-panel__inner { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+  .so-sec-header { flex-direction: column; gap: 1rem; }
+  .so-sec-sub    { max-width: 100%; }
+
+  .so-ch-grid { grid-template-columns: 1fr; }
+
+  .so-ch-card { min-height: 160px; }
+  .so-ch-card__left { flex: 0 0 28%; clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%); }
+
+  .so-track { grid-template-columns: repeat(6, 130px); }
+
+  .so-phase-detail__header { flex-direction: column; gap: 0.75rem; }
+  .so-phase-detail__duration { margin-left: 0; }
+}
+
+@media (max-width: 540px) {
+  .so-sol-panel { padding: 1.75rem; min-height: auto; }
+  .so-sol-panel__wm { display: none; }
+}
